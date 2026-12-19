@@ -1,0 +1,216 @@
+:root {
+  --bg: #0e141b; --card: #161f29; --card2: #1d2834; --line: #2a3644; --text: #e6edf3; --muted: #8b98a7;
+  --accent: #4ea1ff; --good: #3fb950; --bad: #f2555a; --warn: #d29922; --held: #a371f7; --chip: #223040;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f5f7fa; --card: #ffffff; --card2: #f0f3f7; --line: #dde3ea; --text: #17212b; --muted: #5d6b7a;
+          --accent: #0a66d1; --good: #1a7f37; --bad: #cf222e; --warn: #9a6700; --held: #8250df; --chip: #e8eef5; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 15px/1.4 var(--font); -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+#top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px 4px; }
+.brand { font-weight: 700; font-size: 17px; }
+#asof { flex: 1; text-align: right; }
+.iconbtn { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; font-size: 16px; width: 34px; height: 30px; }
+#tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 10px 8px; scrollbar-width: none; }
+#tabs a { flex: none; padding: 6px 12px; border-radius: 16px; background: var(--chip); color: var(--text); text-decoration: none; font-size: 14px; }
+#tabs a.on { background: var(--accent); color: #fff; }
+main { padding: 10px 10px 30px; max-width: 900px; margin: 0 auto; }
+footer { padding: 10px 14px 30px; text-align: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; }
+.card h2 { font-size: 16px; margin: 0 0 8px; }
+.card h3 { font-size: 14px; margin: 12px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); } .small { font-size: 12.5px; } .num { font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.grow { flex: 1; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--chip); }
+.pill.bet { background: var(--good); color: #fff; } .pill.held { background: var(--held); color: #fff; } .pill.bad { background: var(--bad); color: #fff; }
+.pill.warn { background: var(--warn); color: #fff; } .pill.ok { background: var(--good); color: #fff; } .pill.live { background: var(--bad); color: #fff; }
+.good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+.banner { border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; font-size: 13.5px; background: var(--card2); border: 1px solid var(--warn); }
+.banner.err { border-color: var(--bad); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.chips button { border: 1px solid var(--line); background: var(--chip); color: var(--text); padding: 5px 12px; border-radius: 15px; font-size: 13.5px; }
+.chips button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.game .teams { font-weight: 600; font-size: 15.5px; }
+.game .rank { color: var(--muted); font-weight: 400; font-size: 12px; margin-right: 2px; }
+.game .score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.game .lineup { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; margin-top: 8px; font-size: 13.5px; }
+.game .lineup div span { display: block; color: var(--muted); font-size: 11.5px; }
+.game .rule { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--card); }
+td.r, th.r { text-align: right; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.kv div { background: var(--card2); border-radius: 8px; padding: 8px 10px; }
+.kv b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.kv span { color: var(--muted); font-size: 12px; }
+.unlock { max-width: 420px; margin: 40px auto; }
+.unlock input { width: 100%; font-size: 17px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--text); margin: 8px 0; }
+.unlock button, .btn { font-size: 16px; padding: 10px 16px; border-radius: 8px; border: none; background: var(--accent); color: #fff; }
+.linkbtn { background: none; border: none; color: var(--accent); font-size: 13px; padding: 0; text-decoration: underline; }
+svg.chart { width: 100%; height: 150px; display: block; }
+@media (min-width: 700px) { .game .lineup { grid-template-columns: repeat(6, 1fr); } }
+
+/* ---- core additions (2027): labels, error cards, notes, charts, Status phone check ---- */
+:root { --early: #f59e0b; }
+@media (prefers-color-scheme: light) { :root { --early: #b45309; } }
+.label.k-early { color: var(--early); font-weight: 700; }
+.label.k-missing { color: var(--muted); font-style: italic; }
+.err-card { border-color: var(--bad); }
+.err-card .btn { margin-top: 8px; }
+.btn.small { font-size: 13.5px; padding: 6px 12px; }
+.btn:disabled, .iconbtn:disabled { opacity: .5; }
+#note { max-width: 900px; margin: 0 auto; padding: 0 10px; }
+#note:empty { display: none; }
+#note .banner:first-child, #note .hint:first-child { margin-top: 10px; }
+.hint { background: var(--card2); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
+.banner.stale { border-color: var(--warn); }
+.view { min-height: 40vh; }
+svg.chart.hist, svg.chart.line { height: auto; }
+svg.chart text { font-size: 10px; fill: var(--muted); font-family: var(--font); }
+table.phone td { white-space: normal; }
+table.phone td:first-child { color: var(--muted); }
+ul.news { margin: 4px 0 10px; padding-left: 18px; }
+textarea.debug { width: 100%; min-height: 160px; margin-top: 8px; font: 12px/1.35 ui-monospace, Menlo, Consolas, monospace;
+  background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+@media (max-width: 400px) { #tabs { gap: 4px; padding: 4px 8px 8px; } #tabs a { padding: 6px 10px; } }
+/* p27.css -- the 2027 tab (package PV). Phone first: nothing here may widen the page; wide tables scroll inside
+   their own box (.tablewrap). Colours come from app.css variables, so light and dark both follow the phone. */
+.p27-nav { display: flex; gap: 4px; overflow-x: auto; margin: 0 0 8px; padding: 0 0 2px; -webkit-overflow-scrolling: touch; }
+.p27-nav a { flex: 0 0 auto; padding: 6px 12px; border-radius: 15px; border: 1px solid var(--line); background: var(--chip);
+  color: var(--text); text-decoration: none; font-size: 13.5px; }
+.p27-nav a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.p27-label { margin: 0 0 10px; line-height: 1.4; }
+.label.k-preview { color: var(--muted); }
+.p27-credit { margin: 4px 0 14px; }
+.p27-dates { margin: 10px 0 0; line-height: 1.45; overflow-wrap: anywhere; }
+.p27-src { margin: 2px 0 6px; line-height: 1.45; overflow-wrap: anywhere; }
+.p27-days, .p27-teams { list-style: none; margin: 0; padding: 0; }
+.p27-days li, .p27-teams li { padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.p27-days li:last-child, .p27-teams li:last-child { border-bottom: 0; }
+.p27-in { display: block; box-sizing: border-box; width: 100%; max-width: 100%; margin: 8px 0; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card2); color: var(--text); font-size: 16px; }
+.p27-lab { display: block; margin: 10px 0 0; }
+.p27-lab select { box-sizing: border-box; max-width: 100%; margin: 4px 0 0; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card2); color: var(--text); font-size: 16px; }
+.p27-pn { margin: 6px 0 0; gap: 8px; font-size: 14px; }
+.p27-chips { margin: 8px 0 4px; }
+.p27-list { padding: 4px 12px; }
+.p27-game { display: grid; grid-template-columns: 64px 1fr; column-gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.p27-game:last-child { border-bottom: 0; }
+.p27-time { grid-row: span 2; padding-top: 1px; }
+.p27-match { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.p27-tags { grid-column: 2; }
+.p27-tags .pill { font-size: 11px; margin: 2px 4px 0 0; }
+.p27-plain { color: var(--muted); }
+.p27-noroster { color: var(--muted); font-style: italic; margin: 4px 0; }
+.p27-st { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 11.5px; font-weight: 600;
+  background: var(--chip); color: var(--text); white-space: nowrap; }
+.p27-st.st-ret { background: var(--card2); }
+.p27-st.st-tr { background: var(--accent); color: #fff; }
+.p27-st.st-fr { background: var(--good); color: #fff; }
+.p27-st.st-out { background: var(--warn); color: #fff; }
+.p27-tw { max-width: 100%; }
+.p27-t th.stick, .p27-t td.stick { position: sticky; left: 0; z-index: 1; background: var(--card);
+  box-shadow: 1px 0 0 var(--line); }
+.p27-t th.stick { z-index: 2; }
+.p27-t td.stick { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.p27-more { border: 1px solid var(--line); background: var(--chip); color: var(--text); padding: 4px 10px; border-radius: 12px;
+  font-size: 13px; }
+.p27-nav ~ .card a, .p27-nav ~ div .card a { color: var(--accent); }
+/* season.css -- the season pages (package SE1: the 2026 archive; view_season.js). Everything sits inside .se. */
+.se a { color: var(--accent); text-decoration: none; }
+.se a:hover { text-decoration: underline; }
+.se-nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.se-nav a { padding: 5px 12px; border-radius: 15px; border: 1px solid var(--line); background: var(--chip); color: var(--text);
+  font-size: 13.5px; }
+.se-nav a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.se-nav a:hover { text-decoration: none; }
+.se-banner { margin: 0 0 10px; padding: 7px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); }
+.se-credit { text-align: center; margin: 4px 0 10px; }
+.se-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--line);
+  vertical-align: 1px; flex: none; }
+.se-team-h { display: flex; align-items: center; }
+.se-find, .se-select { font: inherit; font-size: 15px; color: var(--text); background: var(--card2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px; max-width: 100%; }
+.se-find { width: 100%; margin: 2px 0 4px; }
+.se-select { margin: 0 0 8px; }
+.se-count { margin: 0 0 6px; }
+/* tables: a wide table scrolls inside its own box; the first column stays in view while it scrolls */
+.se .tablewrap { max-width: 100%; }
+.se-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.se-t th.on { color: var(--text); }
+.se-t td.se-name, .se-t th:first-child { white-space: nowrap; }
+.se-t td.se-wrap { white-space: normal; min-width: 90px; }
+.se-rankings td:nth-child(2), .se-rankings th:nth-child(2) { position: sticky; left: 0; background: var(--card); z-index: 1; }
+.se-rankings th:nth-child(2) { z-index: 2; }
+.se-sticky td:first-child, .se-sticky th:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; }
+.se-sticky th:first-child { z-index: 2; }
+.se-conf-h { margin-top: 14px; }
+.se-conf td:first-child, .se-conf th:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; }
+.se-conf th:first-child { z-index: 2; }
+/* game days */
+.se-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin: 0 0 6px; }
+.se-day { display: block; padding: 6px 8px; border-radius: 8px; background: var(--card2); border: 1px solid var(--line);
+  color: var(--text) !important; font-size: 13px; line-height: 1.3; }
+.se-day:hover { text-decoration: none !important; border-color: var(--accent); }
+.se-day b { display: block; }
+.se-day span { color: var(--muted); font-size: 12px; }
+.se-day i { display: block; font-style: normal; font-size: 11px; color: var(--accent); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+/* one game day */
+.se-daynav { display: flex; align-items: center; gap: 8px; }
+.se-daynav h2 { margin: 0; text-align: center; font-size: 15px; }
+.se-daynav .btn { flex: none; color: #fff !important; text-decoration: none !important; white-space: nowrap; }
+.se-daynav .btn.off { opacity: .35; }
+.se-g { padding: 8px 0; border-top: 1px solid var(--line); }
+.se-g-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 14.5px; }
+.se-side b { margin-left: 3px; }
+.se-side.win { font-weight: 700; }
+.se-side.win b { color: var(--text); }
+.se-g.is-upset { box-shadow: inset 3px 0 0 var(--warn); padding-left: 8px; }
+.pill.se-upset { background: var(--warn); color: #fff; }
+/* sim.css -- EN1c: the Sim page (#sim) and the phone speed test (#sim/bench). Everything is under .sim. */
+.sim label { display: block; font-size: 13px; color: var(--muted); margin: 6px 0 2px; }
+.sim input[type="search"], .sim input[type="text"], .sim input[type="number"], .sim select {
+  width: 100%; font-size: 16px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card2); color: var(--text); margin-top: 3px; }
+.sim select:disabled { opacity: .6; }
+.sim-teams { display: grid; grid-template-columns: 1fr; gap: 4px; }
+.sim-at { text-align: center; color: var(--muted); font-weight: 700; padding: 2px 0; }
+.sim-pick { min-width: 0; }
+.sim-hits { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.sim-hits:empty { display: none; }
+.sim-hits button { text-align: left; border: 1px solid var(--line); background: var(--chip); color: var(--text);
+  border-radius: 8px; padding: 7px 10px; font-size: 14.5px; }
+.sim-more { margin: 10px 0 4px; }
+.sim-more summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+.sim-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.sim-opts .sim-wide, .sim-opts .sim-check { grid-column: 1 / -1; }
+.sim .sim-check { color: var(--text); font-size: 14px; }
+.sim .sim-check input { margin-right: 6px; }
+.sim-runrow { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin: 10px 0 8px; }
+.sim-runrow .chips { margin: 0; }
+.sim-seed { flex: 1; min-width: 110px; margin: 0 !important; }
+.sim-go { width: 100%; margin: 4px 0 6px; }
+.sim progress { width: 100%; height: 10px; margin-top: 8px; accent-color: var(--accent); }
+.sim-pover { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.sim-pover input { max-width: 180px; }
+.sim-ou { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.sim-ou b { font-size: 18px; }
+.sim .label.k-untested { color: var(--bad); font-weight: 700; }
+.sim .label.k-sim { color: var(--muted); }
+.sim .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.sim-repro td, .sim-times td { white-space: normal; }
+.sim-times td.r { white-space: nowrap; }
+.sim-credit { text-align: center; margin-top: 4px; }
+@media (min-width: 560px) {
+  .sim-teams { grid-template-columns: 1fr auto 1fr; align-items: start; }
+  .sim-at { padding-top: 30px; }
+}
