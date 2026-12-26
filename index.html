@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://site.api.espn.com; img-src 'self' data: https://a.espncdn.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CBB Hub">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>CBB Hub</title>
+<link rel="stylesheet" href="app.69261ef00c.css">
+<style>
+/* Shown only when the app's script never ran (a missing or broken bundle): app.js removes #bootfail as soon as it
+   runs, and this animation reveals the card after 8 seconds. No script here: the CSP allows no inline script. */
+#bootfail { visibility: hidden; animation: hubbootfail 0s linear 8s forwards; margin: 10px 0; padding: 12px 14px;
+  border: 1px solid #f2555a; border-radius: 12px; }
+#bootfail a { color: inherit; font-weight: 700; }
+@keyframes hubbootfail { to { visibility: visible; } }
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="bar"><span class="brand">CBB Hub</span><span id="asof" class="muted small"></span>
+    <button id="refresh" class="iconbtn" title="Refresh" aria-label="Refresh">&#x21bb;</button></div>
+  <nav id="tabs"></nav>
+</header>
+<div id="note"></div>
+<main id="main"><div class="card muted">Loading&hellip;</div>
+<div id="bootfail" class="card"><b>The app did not load.</b> <a href="./?reload=1">Reload</a></div></main>
+<footer id="foot" class="muted small"></footer>
+<script src="app.8066b2d304.js"></script>
+</body>
+</html>
